@@ -1,0 +1,8 @@
+node_modules/
+electron/node_modules/
+__pycache__/
+*.pyc
+*.wav
+projects/*.json
+.DS_Store
+Thumbs.db

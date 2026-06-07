@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=DUIN DAW
+GenericName=Digital Audio Workstation
+Comment=AI-Powered Music Production Studio
+Exec=duin
+Icon=duin-daw
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Music;Production;
+Keywords=daw;music;audio;ai;synth;sequencer;mixer;
+StartupNotify=true
+StartupWMClass=duin-daw
+MimeType=audio/wav;audio/mpeg;audio/ogg;audio/flac;

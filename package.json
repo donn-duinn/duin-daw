@@ -1,0 +1,30 @@
+{
+  "name": "duin-daw",
+  "version": "2.0.0",
+  "description": "DUIN DAW — AI-Powered Digital Audio Workstation",
+  "author": "DUIN",
+  "license": "MIT",
+  "homepage": "https://github.com/donn-duinn/duin-daw",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/donn-duinn/duin-daw"
+  },
+  "keywords": ["daw", "music", "ai", "audio", "workstation", "electron"],
+  "main": "electron/main.js",
+  "bin": {
+    "duin": "bin/duin"
+  },
+  "scripts": {
+    "start": "bin/duin",
+    "dev": "bin/duin --dev",
+    "web": "bin/duin --web",
+    "install": "bash install.sh",
+    "electron:start": "cd electron && npm start",
+    "electron:install": "cd electron && npm install"
+  },
+  "engines": {
+    "node": ">=18",
+    "python": ">=3.10"
+  },
+  "os": ["linux", "darwin", "win32"]
+}
