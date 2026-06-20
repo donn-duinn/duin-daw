@@ -953,8 +953,10 @@ function tp(a){
 }
 
 let _playInterval=null;
+let _lastAppliedBeat=-1;
 function startPlayTimer(){
   clearInterval(_playInterval);
+  _lastAppliedBeat=-1;
   _playInterval=setInterval(()=>{
     if(!S.playing||!_toneInited)return;
     let elapsed=Tone.Transport.seconds;
@@ -967,6 +969,14 @@ function startPlayTimer(){
     if(_wsMain&&_wsMain.isReady){
       const dur=_wsMain.getDuration();
       if(dur>0)_wsMain.seekTo(elapsed/dur);
+    }
+    // Apply automation values on each beat change
+    if(S.bpm>0){
+      const currentBeat=Math.floor((elapsed/60)*S.bpm);
+      if(currentBeat!==_lastAppliedBeat){
+        _lastAppliedBeat=currentBeat;
+        applyAutomation(currentBeat);
+      }
     }
   },50);
 }
@@ -1427,14 +1437,26 @@ async function exportWavReal(){
 }
 
 // ── Automation Playback ──
+function ensureTrackAudioNodes(){
+  if(!_toneInited)return;
+  S.tracks.forEach(t=>{
+    if(!t._gain){
+      t._gain=new Tone.Gain(t.vol*0.8).connect(_masterBus);
+    }
+    if(!t._panner){
+      t._panner=new Tone.StereoPanner(t.pan).connect(t._gain);
+    }
+  });
+}
+
 function applyAutomation(beat){
+  ensureTrackAudioNodes();
   S.tracks.forEach((t,i)=>{
     if(!t.automation)return;
     for(const param of Object.keys(t.automation)){
       const v=autoGetValue(i,param,beat);
       if(v===null)continue;
       if(param==='vol'){
-        // Apply to a per-track gain if exists
         if(t._gain)t._gain.gain.rampTo(v*0.8,0.05);
         t.vol=v;
         renderMix();
