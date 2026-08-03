@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GVCS Machine Index — The 50 Machines</title>
+<meta name="description" content="A browsable index of the 50 industrial machines of the Global Village Construction Set (Open Source Ecology).">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg:      #EDEAE3;
+    --surface: #F8F6F1;
+    --surface-2:#FFFFFF;
+    --ink:     #191C21;
+    --muted:   #5B616A;
+    --faint:   #8A8F98;
+    --line:    #D6D1C6;
+    --line-strong:#BEB8AA;
+    --accent:  #C0501A;
+    --accent-ink:#8E3A12;
+    --teal:    #2C6E7F;
+    --shadow:  0 1px 2px rgba(25,28,33,.06), 0 8px 24px rgba(25,28,33,.06);
+
+    /* category hues — muted, same value, for scannability */
+    --c-habitat: #6E7F2C;
+    --c-agri:    #4C8A3F;
+    --c-fab:     #2C6E7F;
+    --c-energy:  #C0501A;
+    --c-mat:     #7A5AA6;
+    --c-trans:   #B08423;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:      #111419;
+      --surface: #171B21;
+      --surface-2:#1D222A;
+      --ink:     #ECEAE3;
+      --muted:   #9BA2AC;
+      --faint:   #6B727C;
+      --line:    #282E37;
+      --line-strong:#374050;
+      --accent:  #E8712E;
+      --accent-ink:#F0946A;
+      --teal:    #57A9BC;
+      --shadow:  0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+      --c-habitat: #9AAE4B;
+      --c-agri:    #6FB85E;
+      --c-fab:     #57A9BC;
+      --c-energy:  #E8712E;
+      --c-mat:     #A488D6;
+      --c-trans:   #D5A63F;
+    }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg:#EDEAE3;--surface:#F8F6F1;--surface-2:#FFFFFF;--ink:#191C21;--muted:#5B616A;--faint:#8A8F98;
+    --line:#D6D1C6;--line-strong:#BEB8AA;--accent:#C0501A;--accent-ink:#8E3A12;--teal:#2C6E7F;
+    --shadow:0 1px 2px rgba(25,28,33,.06),0 8px 24px rgba(25,28,33,.06);
+    --c-habitat:#6E7F2C;--c-agri:#4C8A3F;--c-fab:#2C6E7F;--c-energy:#C0501A;--c-mat:#7A5AA6;--c-trans:#B08423;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#111419;--surface:#171B21;--surface-2:#1D222A;--ink:#ECEAE3;--muted:#9BA2AC;--faint:#6B727C;
+    --line:#282E37;--line-strong:#374050;--accent:#E8712E;--accent-ink:#F0946A;--teal:#57A9BC;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    --c-habitat:#9AAE4B;--c-agri:#6FB85E;--c-fab:#57A9BC;--c-energy:#E8712E;--c-mat:#A488D6;--c-trans:#D5A63F;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--accent-ink); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 2px; }
+  a:hover { text-decoration-color: var(--accent); }
+
+  /* ---- Header ---- */
+  header.hero {
+    border-bottom: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 26px 26px;
+    opacity: .35;
+    mask-image: radial-gradient(120% 90% at 80% -10%, #000 40%, transparent 75%);
+    -webkit-mask-image: radial-gradient(120% 90% at 80% -10%, #000 40%, transparent 75%);
+    pointer-events: none;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+  .hero-inner { position: relative; padding: clamp(38px, 7vw, 78px) 0 clamp(26px, 4vw, 40px); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+    padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px;
+    background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+  h1 {
+    font-size: clamp(2.3rem, 6vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 22px 0 0;
+    text-wrap: balance;
+    font-weight: 800;
+  }
+  h1 .num { color: var(--accent); }
+  .lede {
+    max-width: 62ch; margin: 18px 0 0; font-size: clamp(1rem, 1.6vw, 1.18rem);
+    color: var(--muted);
+  }
+  .lede a { font-weight: 600; }
+
+  .stats { display: flex; flex-wrap: wrap; gap: clamp(18px, 4vw, 44px); margin-top: 30px; }
+  .stat .n { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; }
+  .stat .l { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+
+  /* ---- Controls ---- */
+  .controls {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .controls-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 0; }
+  .search {
+    position: relative; flex: 1 1 260px; min-width: 200px;
+  }
+  .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--faint); }
+  .search input {
+    width: 100%; padding: 11px 14px 11px 40px;
+    border: 1px solid var(--line-strong); border-radius: 10px;
+    background: var(--surface-2); color: var(--ink);
+    font-size: 15px; font-family: inherit;
+  }
+  .search input::placeholder { color: var(--faint); }
+  .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font: inherit; font-size: 13px; font-weight: 600;
+    padding: 8px 13px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--muted);
+    display: inline-flex; align-items: center; gap: 7px; transition: .15s;
+  }
+  .chip .swatch { width: 9px; height: 9px; border-radius: 2px; background: var(--cc, var(--muted)); }
+  .chip:hover { border-color: var(--faint); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip[aria-pressed="true"] .swatch { box-shadow: 0 0 0 2px var(--bg); }
+
+  /* ---- Sections ---- */
+  main { padding: clamp(26px, 5vw, 52px) 0 90px; }
+  .cat { margin-top: clamp(30px, 5vw, 54px); scroll-margin-top: 76px; }
+  .cat:first-child { margin-top: 4px; }
+  .cat-head { display: flex; align-items: baseline; gap: 14px; padding-bottom: 14px; border-bottom: 2px solid var(--cc); margin-bottom: 20px; }
+  .cat-head h2 { font-size: clamp(1.25rem, 2.6vw, 1.7rem); margin: 0; letter-spacing: -0.01em; font-weight: 750; }
+  .cat-head .idx { color: var(--cc); font-weight: 800; font-size: 13px; letter-spacing: .1em; }
+  .cat-head .count { margin-left: auto; font-size: 13px; color: var(--faint); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 16px 15px; text-decoration: none; color: inherit;
+    box-shadow: var(--shadow); transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+    overflow: hidden;
+  }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cc); opacity: .0; transition: opacity .14s; }
+  .card:hover { transform: translateY(-2px); border-color: var(--cc); }
+  .card:hover::before { opacity: 1; }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card .no { font-size: 12px; font-weight: 700; color: var(--cc); letter-spacing: .05em; }
+  .card .tag { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  .card h3 { margin: 0; font-size: 1.06rem; line-height: 1.2; letter-spacing: -0.01em; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .card .go { margin-top: auto; padding-top: 6px; font-size: 12px; font-weight: 600; color: var(--faint); display: inline-flex; align-items: center; gap: 5px; }
+  .card:hover .go { color: var(--cc); }
+
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; display: none; }
+  .empty.show { display: block; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--muted); font-size: 13.5px;
+  }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: baseline; justify-content: space-between; }
+  footer p { margin: 0; max-width: 60ch; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow"><span class="dot"></span>Open Source Ecology · Global Village Construction Set</span>
+      <h1>The <span class="num">50</span> machines it takes<br>to build a civilization</h1>
+      <p class="lede">
+        The GVCS is an open-source, modular set of <strong>50 industrial machines</strong> — the tractors, presses,
+        furnaces, and generators a small community needs to build a comfortable modern life from local raw materials.
+        Browse the full index below, grouped by function. Source: <a href="https://www.opensourceecology.org/gvcs/" target="_blank" rel="noopener">opensourceecology.org</a>.
+      </p>
+      <div class="stats">
+        <div class="stat"><div class="n mono">50</div><div class="l">Machines</div></div>
+        <div class="stat"><div class="n mono">6</div><div class="l">Functional groups</div></div>
+        <div class="stat"><div class="n mono">GPL</div><div class="l">Open hardware</div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="wrap controls-inner">
+      <label class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Search machines — e.g. tractor, welder, solar…" autocomplete="off" aria-label="Search machines">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+      <div id="sections"></div>
+      <div class="empty" id="empty">No machines match your search.</div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Machine data compiled from the Open Source Ecology GVCS index. OSE develops the GVCS as open-source hardware — designs, CAD, and build documentation are freely licensed. Each card links to that machine's page on the OSE wiki.</p>
+      <p class="mono" style="font-size:12px;color:var(--faint)">GVCS · 50 machines · index</p>
+    </div>
+  </footer>
+
+<script>
+const CATS = [
+  { key:"habitat", name:"Habitat & Construction", cc:"var(--c-habitat)" },
+  { key:"agri",    name:"Agriculture & Food",     cc:"var(--c-agri)" },
+  { key:"fab",     name:"Fabrication & Manufacturing", cc:"var(--c-fab)" },
+  { key:"energy",  name:"Energy",                 cc:"var(--c-energy)" },
+  { key:"mat",     name:"Materials Processing",   cc:"var(--c-mat)" },
+  { key:"trans",   name:"Transportation",         cc:"var(--c-trans)" },
+];
+
+const MACHINES = [
+  // Habitat & Construction
+  ["habitat", 1, "Compressed Earth Block Press", "Hydraulic press that stamps building blocks straight from local soil."],
+  ["habitat", 2, "Concrete Mixer", "Mixes concrete on site for foundations, slabs, and structures."],
+  ["habitat", 3, "Sawmill", "Cuts felled logs into dimensional lumber."],
+  ["habitat", 4, "Bulldozer", "Heavy earthmoving — grading, clearing, and site prep."],
+  ["habitat", 5, "Backhoe", "Digs trenches, foundations, and utility lines."],
+  // Agriculture & Food
+  ["agri", 6,  "LifeTrac Tractor", "The platform's modular workhorse tractor, powered by the Power Cube."],
+  ["agri", 7,  "Universal Seeder", "Plants seed across field rows at controlled spacing and depth."],
+  ["agri", 8,  "Hay Rake", "Gathers cut hay into windrows for drying and baling."],
+  ["agri", 9,  "Microtractor", "Compact walk-behind tractor for small plots and tight spaces."],
+  ["agri", 10, "Rototiller", "Breaks up and aerates soil to prepare a seedbed."],
+  ["agri", 11, "Spader", "Deep mechanical cultivation without inverting the soil profile."],
+  ["agri", 12, "Hay Cutter", "Mows standing grass and forage for hay."],
+  ["agri", 13, "Trencher", "Cuts narrow trenches for irrigation, drainage, and utilities."],
+  ["agri", 14, "Bakery Oven", "Efficient wood-fired oven for community-scale baking."],
+  ["agri", 15, "Dairy Milker", "Mechanized milking for small dairy herds."],
+  ["agri", 16, "Microcombine Harvester", "Small-scale grain harvesting, threshing, and cleaning."],
+  ["agri", 17, "Baler", "Compresses hay and straw into transportable bales."],
+  ["agri", 18, "Well-Drilling Rig", "Drills boreholes to reach groundwater."],
+  // Fabrication & Manufacturing
+  ["fab", 19, "CNC Precision Multimachine", "Multipurpose computer-controlled machining of metal parts."],
+  ["fab", 20, "Ironworker Machine", "Punches, shears, and notches structural steel."],
+  ["fab", 21, "Laser Cutter", "High-precision cutting and engraving with a focused laser."],
+  ["fab", 22, "Welder", "Joins metal for fabrication and repair."],
+  ["fab", 23, "Plasma Cutter", "Cuts conductive metal with a high-temperature plasma arc."],
+  ["fab", 24, "Induction Furnace", "Melts metal by induction for casting and alloying."],
+  ["fab", 25, "CNC Torch Table", "Computer-guided torch/router table for flat-stock cutting."],
+  ["fab", 26, "Metal Rolling Machine", "Rolls and bends sheet, plate, and bar stock."],
+  ["fab", 27, "Rod & Wire Mill", "Draws metal down into rod and wire stock."],
+  ["fab", 28, "Press Forge", "Shapes hot metal parts under hydraulic pressure."],
+  ["fab", 29, "Universal Rotor", "Rotary power head driving a range of shop tools."],
+  ["fab", 30, "Drill Press", "Accurate, repeatable vertical drilling."],
+  ["fab", 31, "3D Printer", "Additive manufacturing of parts from digital models."],
+  ["fab", 32, "3D Scanner", "Digitizes physical objects into editable 3D geometry."],
+  ["fab", 33, "CNC Circuit Mill", "Mills printed circuit boards for open electronics."],
+  ["fab", 34, "Industrial Robot", "Programmable robotic arm for repetitive fabrication tasks."],
+  ["fab", 35, "Chipper / Hammermill", "Shreds wood and biomass into chips or meal."],
+  // Energy
+  ["energy", 36, "Power Cube", "Modular hydraulic power unit — the shared engine of many GVCS machines."],
+  ["energy", 37, "Gasifier Burner", "Converts biomass into clean-burning fuel gas."],
+  ["energy", 38, "Solar Concentrator", "Focuses sunlight to generate high-temperature heat or power."],
+  ["energy", 39, "Electric Motor / Generator", "Converts between electrical and mechanical energy."],
+  ["energy", 40, "Hydraulic Motor", "Turns hydraulic pressure into rotary motion."],
+  ["energy", 41, "Nickel-Iron Battery", "Rugged, long-lived chemistry for off-grid energy storage."],
+  ["energy", 42, "Steam Engine", "Converts steam pressure into mechanical work."],
+  ["energy", 43, "Steam Generator", "Boiler that raises steam from combustion or solar heat."],
+  ["energy", 44, "Wind Turbine", "50 kW-class turbine for community wind electricity."],
+  ["energy", 45, "Universal Power Supply", "Regulated, configurable power for tools and electronics."],
+  // Materials Processing
+  ["mat", 46, "Aluminum Extractor", "Recovers aluminum from clay and scrap feedstock."],
+  ["mat", 47, "Bioplastic Extruder", "Produces bioplastic stock and filament from raw material."],
+  ["mat", 48, "Pelletizer", "Forms uniform pellets from biomass or plastic."],
+  // Transportation
+  ["trans", 49, "Open Source Car", "Modular, repairable passenger vehicle."],
+  ["trans", 50, "Open Source Truck", "Modular utility truck for hauling and heavy transport."],
+];
+
+const wikiUrl = name =>
+  "https://wiki.opensourceecology.org/wiki/Special:Search?search=" + encodeURIComponent(name) + "&go=Go";
+
+const catOf = k => CATS.find(c => c.key === k);
+const sectionsEl = document.getElementById("sections");
+const chipsEl = document.getElementById("chips");
+const emptyEl = document.getElementById("empty");
+const qEl = document.getElementById("q");
+
+let activeCat = "all";
+let query = "";
+
+// build chips
+const allChip = mkChip("all", "All", null, true);
+chipsEl.appendChild(allChip);
+CATS.forEach(c => chipsEl.appendChild(mkChip(c.key, c.name.replace(/ &.*/,''), c.cc)));
+
+function mkChip(key, label, cc, pressed) {
+  const b = document.createElement("button");
+  b.className = "chip"; b.dataset.key = key; b.type = "button";
+  b.setAttribute("aria-pressed", pressed ? "true" : "false");
+  if (cc) b.style.setProperty("--cc", cc);
+  b.innerHTML = (cc ? '<span class="swatch"></span>' : '') + label;
+  b.addEventListener("click", () => { activeCat = key; syncChips(); render(); });
+  return b;
+}
+function syncChips() {
+  [...chipsEl.children].forEach(ch => ch.setAttribute("aria-pressed", ch.dataset.key === activeCat));
+}
+
+qEl.addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); render(); });
+
+function render() {
+  sectionsEl.innerHTML = "";
+  let shown = 0;
+  CATS.forEach(cat => {
+    if (activeCat !== "all" && activeCat !== cat.key) return;
+    const items = MACHINES.filter(m => m[0] === cat.key).filter(m =>
+      !query || (cat.name + " " + m[2] + " " + m[3]).toLowerCase().includes(query)
+    );
+    if (!items.length) return;
+    shown += items.length;
+
+    const sec = document.createElement("section");
+    sec.className = "cat";
+    sec.style.setProperty("--cc", cat.cc);
+    const first = items[0][1], last = items[items.length - 1][1];
+    sec.innerHTML = `
+      <div class="cat-head">
+        <span class="idx mono">${String(first).padStart(2,'0')}–${String(last).padStart(2,'0')}</span>
+        <h2>${cat.name}</h2>
+        <span class="count mono">${items.length} machine${items.length>1?'s':''}</span>
+      </div>
+      <div class="grid"></div>`;
+    const grid = sec.querySelector(".grid");
+    items.forEach(m => grid.appendChild(card(m, cat)));
+    sectionsEl.appendChild(sec);
+  });
+  emptyEl.classList.toggle("show", shown === 0);
+}
+
+function card(m, cat) {
+  const [, no, name, desc] = m;
+  const a = document.createElement("a");
+  a.className = "card";
+  a.href = wikiUrl(name);
+  a.target = "_blank"; a.rel = "noopener";
+  a.style.setProperty("--cc", cat.cc);
+  a.innerHTML = `
+    <div class="card-top">
+      <span class="no mono">№ ${String(no).padStart(2,'0')}</span>
+      <span class="tag">${cat.name.replace(/ &.*/,'')}</span>
+    </div>
+    <h3>${name}</h3>
+    <p>${desc}</p>
+    <span class="go">Open on OSE wiki
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </span>`;
+  return a;
+}
+
+render();
+</script>
+</body>
+</html>
